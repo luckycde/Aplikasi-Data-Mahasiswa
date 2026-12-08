@@ -31,28 +31,28 @@ class MahasiswaController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'prodi_id' => 'required|exists:prodis, id',
-            'nim' => 'required|string|max:20|unique:mahasiswa, nim',
+            'prodi_id' => 'required|exists:prodis,id',
+            'nim' => 'required|string|max:20|unique:mahasiswa,nim',
             'nama' => 'required|string|max:255',
             'ipk' => 'required|numeric|between:0,4',
             ]);
             
         Mahasiswa::create($data);
         return redirect()->route('mahasiswa.index')->with('success', 'Data mahasiswa berhasil ditambahkan');
-        }
+    }
         
-        /**
-         * Display the specified resource.
-        */
-        public function show(string $id)
-        {
+    /**
+    * Display the specified resource.
+    */
+    public function show(string $id)
+    {
+        Route::resource(...)->except('show');
+    }
             
-            }
-            
-            /**
-             * Show the form for editing the specified resource.
-            */
-            public function edit(string $id)
+    /**
+    * Show the form for editing the specified resource.
+    */
+    public function edit(string $id)
     {
         return view('mahasiswa.edit', [
             'mahasiswa' => $mahasiswa,
@@ -67,7 +67,7 @@ class MahasiswaController extends Controller
     {
         $data = $request->validate([
             'prodi_id' => 'required|exists:prodis,id',
-            'nim' => 'required|string|max:20|unique:mahasiswa, nim' .$mahasiswa->id,
+            'nim' => 'required|string|max:20|unique:mahasiswa,nim' .$mahasiswa->id,
             'nama' => 'required|string|max:255',
             'ipk' => 'required|numeric|between:0,4',
         ]);
@@ -82,7 +82,7 @@ class MahasiswaController extends Controller
      */
     public function destroy(string $id)
     {
-        $mahasiswa->dlete();
+        $mahasiswa->delete();
 
         return redirect()->route('mahasiswa.index')->with('success', 'Data mahasiswa berhasil dihapus');
     }
